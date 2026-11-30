@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties>
+		<graphics key="autolayoutconstraints" value="false"/>
+		<graphics key="legendposition" value="1355,236"/>
+		<graphics key="legendautolayout" value="false"/>
+		<graphics key="showconstraints" value="true"/>
+		<graphics key="showshortnames" value="false"/>
+		<graphics key="layout" value="vertical"/>
+		<graphics key="showcollapsedconstraints" value="true"/>
+		<graphics key="legendhidden" value="false"/>
+		<graphics key="layoutalgorithm" value="4"/>
+	</properties>
+	<struct>
+		<and abstract="true" mandatory="true" name="TransLine_SPL">
+			<and mandatory="true" name="NucleoComun">
+				<graphics key="collapsed" value="false"/>
+				<feature mandatory="true" name="RegistroEnvios"/>
+				<feature mandatory="true" name="GestionClientes"/>
+				<feature mandatory="true" name="RastreoGPS"/>
+				<feature mandatory="true" name="EstadosEntrega"/>
+				<feature mandatory="true" name="TarifasBase"/>
+				<feature mandatory="true" name="AutenticacionRoles"/>
+				<feature mandatory="true" name="FacturacionPagos"/>
+				<feature mandatory="true" name="Notificaciones"/>
+			</and>
+			<alt mandatory="true" name="MetodoTarificacion">
+				<graphics key="collapsed" value="false"/>
+				<feature name="TarifaZonaUrbana"/>
+				<feature name="TarifaPesoVolumen"/>
+				<feature name="TarifaDistanciaPiso"/>
+				<feature name="TarifaFijaRuta"/>
+			</alt>
+			<or mandatory="true" name="PruebaEntrega">
+				<graphics key="collapsed" value="false"/>
+				<feature name="FotoFirmaDigital"/>
+				<feature name="GuiaSellada"/>
+				<feature name="ActaInventario"/>
+				<feature name="TicketRetiro"/>
+			</or>
+			<alt mandatory="true" name="GestionCargaInventario">
+				<graphics key="collapsed" value="false"/>
+				<feature name="PaqueteSimple"/>
+				<feature name="ControlPesoVolumen"/>
+				<feature name="InventarioEmbalaje"/>
+				<feature name="ControlEquipaje"/>
+			</alt>
+			<alt mandatory="true" name="PlanificacionRutas">
+				<graphics key="collapsed" value="false"/>
+				<feature name="RutasCortasDinamicas"/>
+				<feature name="RutasInterurbanas"/>
+				<feature name="ReservaPorCita"/>
+				<feature name="HorariosFijos"/>
+			</alt>
+			<or name="ControlVehicularPeajes">
+				<graphics key="collapsed" value="false"/>
+				<feature name="ManifiestoCarga"/>
+				<feature name="ControlPeajes"/>
+			</or>
+			<and name="GestionPasajeros">
+				<graphics key="collapsed" value="false"/>
+				<feature mandatory="true" name="VentaAsientos"/>
+			</and>
+			<feature name="AppMovilConductor"/>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>FotoFirmaDigital</var>
+				<var>AppMovilConductor</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>VentaAsientos</var>
+				<var>HorariosFijos</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ControlEquipaje</var>
+				<var>VentaAsientos</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ManifiestoCarga</var>
+				<var>ControlPesoVolumen</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>TarifaDistanciaPiso</var>
+				<var>InventarioEmbalaje</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ManifiestoCarga</var>
+				<not>
+					<var>RutasCortasDinamicas</var>
+				</not>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>

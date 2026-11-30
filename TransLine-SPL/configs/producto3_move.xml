@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+	<feature automatic="selected" name="TransLine_SPL"/>
+	<feature automatic="selected" name="NucleoComun"/>
+	<feature automatic="selected" name="RegistroEnvios"/>
+	<feature automatic="selected" name="GestionClientes"/>
+	<feature automatic="selected" name="RastreoGPS"/>
+	<feature automatic="selected" name="EstadosEntrega"/>
+	<feature automatic="selected" name="TarifasBase"/>
+	<feature automatic="selected" name="AutenticacionRoles"/>
+	<feature automatic="selected" name="FacturacionPagos"/>
+	<feature automatic="selected" name="Notificaciones"/>
+	<feature automatic="selected" name="MetodoTarificacion"/>
+	<feature automatic="unselected" name="TarifaZonaUrbana"/>
+	<feature automatic="unselected" name="TarifaPesoVolumen"/>
+	<feature manual="selected" name="TarifaDistanciaPiso"/>
+	<feature automatic="unselected" name="TarifaFijaRuta"/>
+	<feature automatic="selected" name="PruebaEntrega"/>
+	<feature name="FotoFirmaDigital"/>
+	<feature name="GuiaSellada"/>
+	<feature manual="selected" name="ActaInventario"/>
+	<feature name="TicketRetiro"/>
+	<feature automatic="selected" name="GestionCargaInventario"/>
+	<feature automatic="unselected" name="PaqueteSimple"/>
+	<feature automatic="unselected" name="ControlPesoVolumen"/>
+	<feature automatic="selected" name="InventarioEmbalaje"/>
+	<feature automatic="unselected" name="ControlEquipaje"/>
+	<feature automatic="selected" name="PlanificacionRutas"/>
+	<feature automatic="unselected" name="RutasCortasDinamicas"/>
+	<feature automatic="unselected" name="RutasInterurbanas"/>
+	<feature manual="selected" name="ReservaPorCita"/>
+	<feature automatic="unselected" name="HorariosFijos"/>
+	<feature name="ControlVehicularPeajes"/>
+	<feature automatic="unselected" name="ManifiestoCarga"/>
+	<feature name="ControlPeajes"/>
+	<feature automatic="unselected" name="GestionPasajeros"/>
+	<feature automatic="unselected" name="VentaAsientos"/>
+	<feature name="AppMovilConductor"/>
+</configuration>
